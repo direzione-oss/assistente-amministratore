@@ -2283,6 +2283,13 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
             </div>
           </div>
 
+          {/* Indicatore Sezione Assemblee e Rendiconto */}
+          <div className="px-4 py-2.5 bg-amber-500/15 border-b border-amber-500/30">
+            <p className="text-[11px] font-black uppercase tracking-wider text-amber-300 text-center leading-tight">
+              SEZIONE ASSEMBLEE E RENDICONTO
+            </p>
+          </div>
+
           {/* Navigazione essenziale: solo Rendiconto e Dati */}
           <nav className="p-3 space-y-2">
             {/* Dashboard Scadenze & Dati */}
@@ -2720,7 +2727,7 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
       <div className="flex-1 flex flex-col min-w-0">
         {/* HEADER SUPERIORE */}
         <header className="bg-white border-b border-slate-200 px-3 sm:px-5 py-2.5 flex items-center justify-between gap-3 sticky top-0 z-30 shadow-xs shrink-0">
-          {!IS_EMBED_MODE && (
+          {!IS_EMBED_MODE ? (
             <div className="flex items-center gap-2.5 min-w-0">
               <div className="md:hidden w-8 h-8 rounded-lg bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center font-extrabold text-slate-950 text-sm shadow shrink-0">
                 R5
@@ -2732,6 +2739,14 @@ function AuthenticatedApp({ onLogout }: { onLogout: () => void }) {
                 Controllo adempimenti, recupero contatori acqua/riscaldamento e redazione bilanci
               </span>
             </div>
+          ) : !HIDE_SIDEBAR ? (
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 border border-amber-300 truncate shrink-0">
+                SEZIONE ASSEMBLEE E RENDICONTO
+              </span>
+            </div>
+          ) : (
+            <div />
           )}
 
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
